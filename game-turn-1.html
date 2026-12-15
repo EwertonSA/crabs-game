@@ -16415,7 +16415,7 @@ function buildArena(L2) {
   decor = [];
   const cfg = CONFIG.LEVELS[L2];
   const ground = buildEnvGround(m0_exports, 32, 32, ENVIRONMENT_VALUES);
-  ground.position.y = 0.03;
+  ground.position.y = -0.35;
   arenaGroup.add(ground);
   const nR = 16;
   for (let i2 = 0; i2 < nR; i2++) {
@@ -16590,10 +16590,11 @@ var G2 = {
   menuAngle: 0
 };
 ui2.show("title");
+const CRAB_GROUND_Y = 0.15;
 var crab = buildHermitCrab(m0_exports, HERMITCRAB_VALUES);
 shadowize(crab);
 scene.add(crab);
-crab.position.set(0, 0, 8);
+crab.position.set(0, CRAB_GROUND_Y, 8);
 crab.rotation.y = Math.PI;
 var crackDisc = new Bs(
   new du(0.34, 10),
@@ -17024,6 +17025,7 @@ function updateFacing() {
   if (dx * dx + dz * dz > 0.04) G2.facing = Math.atan2(dx, dz);
 }
 function updatePlayer(dt2) {
+  crab.position.y = CRAB_GROUND_Y;
   G2.dashCd = Math.max(0, G2.dashCd - dt2);
   G2.strikeCd = Math.max(0, G2.strikeCd - dt2);
   G2.hurtT = Math.max(0, G2.hurtT - dt2);
@@ -17407,7 +17409,7 @@ function startLevel(L2) {
   clearDynamics();
   buildArena(L2);
   homeShell.visible = false;
-  crab.position.set(0, 0, 8);
+  crab.position.set(0, CRAB_GROUND_Y, 8);
   G2.facing = Math.PI;
   crab.rotation.set(0, Math.PI, 0);
   crab.scale.setScalar(1);
@@ -17445,7 +17447,7 @@ function playIntro() {
   G2.screen = "intro";
   G2.introT = 0;
   G2.introPlayed = true;
-  crab.position.set(0, 0, 9);
+  crab.position.set(0, CRAB_GROUND_Y, 9);
   homeShell.visible = true;
   audio.music("menu");
   ui2.show("play");
@@ -17466,7 +17468,7 @@ function playEnding() {
   homeShell.visible = true;
   audio.music("win");
   ui2.show("play");
-  crab.position.set(0, 0, 2);
+  crab.position.set(0, CRAB_GROUND_Y, 2);
   G2.facing = Math.PI;
 }
 function skipEnding() {
@@ -17476,7 +17478,7 @@ function skipEnding() {
 function finishEnding() {
   G2.screen = "win";
   homeShell.visible = true;
-  crab.position.set(0, 0, -9.6);
+  crab.position.set(0, CRAB_GROUND_Y, -9.6);
   crab.rotation.y = Math.PI;
   audio.music("win");
   ui2.show("win", { stats: [{ label: "Arenas", value: "5" }, { label: "Shell", value: CONFIG.SHELLS[G2.shellType].name }, { label: "Health", value: String(Math.round(Math.max(0, G2.health))) }] });
@@ -17503,7 +17505,7 @@ function toMenu() {
   tutMarker.visible = false;
   clearDynamics();
   buildArena(0);
-  crab.position.set(0, 0, 6);
+  crab.position.set(0, CRAB_GROUND_Y, 6);
   crab.rotation.set(0, Math.PI, 0);
   crab.scale.setScalar(1);
   spawnFoes();
@@ -17633,7 +17635,7 @@ window.__test = {
     if (name === "hero_closeup") {
       ensureRun();
       G2.heroMode = "hero_closeup";
-      crab.position.set(0, 0, 4);
+      crab.position.set(0, CRAB_GROUND_Y, 4);
       G2.facing = Math.PI;
       crab.rotation.y = Math.PI;
       return;
@@ -17648,7 +17650,7 @@ window.__test = {
     }
     if (name === "parry_moment") {
       ensureRun();
-      crab.position.set(0, 0, 3);
+      crab.position.set(0, CRAB_GROUND_Y, 3);
       G2.facing = Math.PI;
       let f2 = foes.find((x2) => !x2.dead);
       if (!f2) {
@@ -17673,7 +17675,7 @@ window.__test = {
       let f2 = foes.find((x2) => !x2.dead) || foes[0];
       if (f2) {
         f2.hp = 1;
-        crab.position.set(f2.root.position.x, 0, f2.root.position.z + 1.2);
+        crab.position.set(f2.root.position.x, CRAB_GROUND_Y, f2.root.position.z + 1.2);
         damageFoe(f2, 99);
       }
       return;
