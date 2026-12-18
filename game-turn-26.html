@@ -16403,6 +16403,11 @@ lightEnvironment(m0_exports, scene, ENVIRONMENT_VALUES);
 var worldRoot = buildEnvironment(m0_exports, ENVIRONMENT_VALUES);
 scene.add(worldRoot);
 var view = createGameCamera(m0_exports, camera, CAMERA_VALUES);
+var updateCameraControls = view.controls.update.bind(view.controls);
+view.controls.update = function (dt) {
+  view.controls.normalizeRotations();
+  return updateCameraControls(dt);
+};
 var screenEffects = createScreenEffects(m0_exports, renderer, scene, camera, EFFECTS_VALUES);
 var audio = createAudio(AUDIO_VALUES);
 var ui2 = buildInterface(
