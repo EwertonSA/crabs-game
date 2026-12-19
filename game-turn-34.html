@@ -38,8 +38,9 @@ canvas{display:block;position:fixed;inset:0;}
 #titleLogo .logo-line1{font-size:110px;color:var(--ink);text-shadow:6px 6px 0 var(--accent-shadow);display:block;}
 #titleLogo .logo-line2{font-size:84px;color:var(--accent-light);text-shadow:5px 5px 0 var(--world-shadow);display:block;}
 #titleOverlay{background:transparent;}
-#titleOverlay .title-btn{background:rgba(12,34,24,0.78);border:2px solid var(--accent-light);border-radius:20px;min-width:420px;min-height:72px;padding:16px 24px;font-family:'Quicksand',system-ui,sans-serif;font-weight:700;font-size:31px;color:var(--accent-light);text-shadow:0 2px 4px rgba(0,0,0,0.7);cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center;box-sizing:border-box;}
-#titleOverlay .title-btn:hover,#titleOverlay .title-btn:focus,#titleOverlay .title-btn:focus-visible,#titleOverlay .title-btn:active{background:rgba(12,34,24,0.78);border-color:var(--accent-light);color:var(--accent-light);text-shadow:0 2px 4px rgba(0,0,0,0.7);outline:none;}
+#titleOverlay .title-btn{background:transparent;border:2px solid var(--ink);border-radius:20px;min-width:420px;min-height:72px;padding:16px 24px;font-family:'Quicksand',system-ui,sans-serif;font-weight:700;font-size:31px;color:var(--ink);text-shadow:0 1px 0 rgba(0,0,0,0.8);cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center;box-sizing:border-box;}
+#titleOverlay .title-btn:hover,#titleOverlay .title-btn:focus{background:rgba(227,129,59,0.22);border-color:var(--accent-light);outline:none;}
+#titleOverlay .title-btn:active{background:var(--accent);color:var(--plate);}
 #pauseOverlay{position:absolute;left:0;top:0;width:1920px;height:1080px;background:rgba(12,34,24,0.55);display:flex;align-items:center;justify-content:center;z-index:50;}
 #pausePanel{background:transparent;border:2px solid var(--ink);border-radius:var(--radius);padding:32px;display:flex;flex-direction:column;align-items:stretch;gap:16px;min-width:420px;box-sizing:border-box;}
 #pausePanel h1,#pausePanel h2,#pausePanel [data-pause-title]{font-family:'Titan One',system-ui,sans-serif;font-size:49px;color:var(--ink);text-shadow:0 1px 0 rgba(0,0,0,0.8);text-align:center;margin:0 0 8px;}
@@ -16882,8 +16883,8 @@ function setupTitleScreen() {
   overlay.style.background = "transparent";
   for (const b2 of buttons) {
     b2.classList.add("title-btn");
-    b2.style.background = "rgba(12,34,24,0.78)";
-    b2.style.border = "2px solid var(--accent-light)";
+    b2.style.background = "transparent";
+    b2.style.border = "2px solid var(--ink)";
     b2.style.borderRadius = "20px";
     b2.style.minWidth = "420px";
     b2.style.minHeight = "72px";
@@ -16891,8 +16892,8 @@ function setupTitleScreen() {
     b2.style.fontFamily = "'Quicksand',system-ui,sans-serif";
     b2.style.fontWeight = "700";
     b2.style.fontSize = "31px";
-    b2.style.color = "var(--accent-light)";
-    b2.style.textShadow = "0 2px 4px rgba(0,0,0,0.7)";
+    b2.style.color = "var(--ink)";
+    b2.style.textShadow = "0 1px 0 rgba(0,0,0,0.8)";
     b2.setAttribute("tabindex", "0");
     if (!b2.dataset.titleKeyBound) {
       b2.dataset.titleKeyBound = "1";
